@@ -6,7 +6,7 @@
 
     <div class="container">
         {% for listing in active_listings %}
-            <a href="{% url 'details' listing.pk %}">
+            <a href="{% url 'details' listing.pk %}" class="listing-card">
                 <img width="300" src="{{ listing.image.url }}" alt="">
                 <div class="info">
                     <h2>{{ listing.title }}</h2>
