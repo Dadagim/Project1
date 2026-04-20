@@ -1,0 +1,15 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Create a Listing.</h2>
+
+
+    <div class="container">
+        <form action="{% url 'update_listing' listing.pk %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create</button>
+        </form>
+
+    </div>
+{% endblock %}

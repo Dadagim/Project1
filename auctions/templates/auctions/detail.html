@@ -1,0 +1,106 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Listings Detail</h2>
+
+
+    <div class="container" style="margin-top:20px; margin-bottom:30px;">
+
+        {% if listing.isActive == False %}
+            {% if winner.pk == user.pk %}
+            <h1>Congrats!! You are the winner of this listings. :) </h1>
+            {% endif %}
+
+        {% endif %}
+
+
+        <img width="400" src="{{ listing.image.url }}" alt="">
+
+        <div class="info" style="margin-left:50px;">
+            <h2>{{ listing.title }}</h2>
+            <p><strong>Description</strong>: {{ listing.description }}</p>
+            <p><strong>Price</strong>: ${{ listing.starting_bid }}</p>
+            <p><strong>Listed by</strong>: {{ listing.owner }}</p>
+            <p><strong>Listed at</strong>: {{ listing.created_at }}</p>
+            <p><strong>Status</strong>: {% if listing.isActive == True %} Active {% else %} Closed {% endif %}</p>
+
+            <div>
+
+                {% if listing.isActive == True %}
+                 {% if listing.owner == user %}
+
+                <a href="{% url 'delete_listing' listing.pk %}">Delete</a>
+                <a href="{% url 'update_listing' listing.pk %}">Edit</a>
+
+<!-- close the listing to show the winner -->
+
+                <form action="{% url 'close_listing' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="listing_id" value="{{ listing.pk }}">
+                        <button type="submit">Close</button>
+                </form>
+                {% endif %}
+
+                {% if exists == True %}
+                    <form action="{% url 'remove_watchlist' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="listing_id" value="{{ listing.pk }}">
+                        <button type="submit">Remove</button>
+                    </form>
+                {% else %}
+                    <form action="{% url 'add_watchlist' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="listing_id" value="{{ listing.pk }}">
+                        <button type="submit">Add Watchlist</button>
+                    </form>
+                {% endif %}
+                {% endif %}
+
+
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    <section>
+        <h2>Leave a Comment</h2>
+        <div>
+            {% for comment in comments %}
+            <p>{{ comment.content }} | {{ comment.author }} @ {{ comment.created_at }}</p>
+                {% if comment.author == user %}
+                <a href="{% url 'delete_comment' comment.pk %}">Delete</a>
+                <a href="">Edit</a>
+
+
+                {% endif %}
+            {% empty %}
+            <p>No comments yet.</p>
+            {% endfor %}
+        </div>
+        <form action="{% url 'leave_comment' listing.pk %}" method="post">
+            {% csrf_token %}
+            {{ comment_form.as_p}}
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Bid for This listing</h2>
+        <p>There are {{existing_bids }} bid(s) so far. the highest Bid is {{ highest_bid }} </p>
+        <form action="{% url 'bid' listing.pk %}" method="post">
+            {% csrf_token %}
+            {{ bid_form.as_p}}
+            {% if messages %}
+
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+            {% endif %}
+            <button type="submit">Place bid</button>
+        </form>
+
+    </section>
+
+{% endblock %}
