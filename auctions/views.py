@@ -217,10 +217,15 @@ def bid(request, listing_id):
         form = BidForm(request.POST)
         if form.is_valid():
             new = int(form.cleaned_data['amount'])
+            if existing_bids <= 0:
+                if new < listing.starting_bid:
+                    messages.error(request, "Bid must be greater than starting bid.")
+                    return redirect("details", listing.pk)
+
             if highest_bid is not None:
 
                 if new < listing.starting_bid:
-                    messages.error(request, "Bid must be greater than starting_bid.")
+                    messages.error(request, "Bid must be greater than starting bid.")
                     return redirect("details", listing.pk)
 
                 if new <= highest_bid:

@@ -4,18 +4,19 @@
     <h2>Listings Detail</h2>
 
 
-    <div class="container detail-container">
+    <div class="detail-container">
 
         {% if listing.isActive == False %}
             {% if winner.pk == user.pk %}
             <div class="winner-message">
-                <h1>Congrats!! You are the winner of this listing. :)</h1>
+                <h1>Congrats!! You are the winner of this listing. :) </h1>
             </div>
             {% endif %}
 
         {% endif %}
 
-        <img width="400" src="{{ listing.image.url }}" alt="">
+
+        <img src="{{ listing.image.url }}" alt="">
 
         <div class="detail-info">
             <h2>{{ listing.title }}</h2>
@@ -26,18 +27,19 @@
             <p><strong>Status</strong>: {% if listing.isActive == True %} Active {% else %} Closed {% endif %}</p>
 
             <div>
+
                 {% if listing.isActive == True %}
                  {% if listing.owner == user %}
 
-                <a href="{% url 'delete_listing' listing.pk %}" class="btn-custom btn-danger">Delete</a>
-                <a href="{% url 'update_listing' listing.pk %}" class="btn-custom">Edit</a>
+                <a class="btn-custom btn-danger" href="{% url 'delete_listing' listing.pk %}">Delete</a>
+                <a class="btn-custom" href="{% url 'update_listing' listing.pk %}">Edit</a>
 
 <!-- close the listing to show the winner -->
 
                 <form action="{% url 'close_listing' %}" method="post" style="display: inline;">
                         {% csrf_token %}
                         <input type="hidden" name="listing_id" value="{{ listing.pk }}">
-                        <button type="submit" class="btn-custom">Close</button>
+                        <button class="btn-custom btn-danger" type="submit">Close</button>
                 </form>
                 {% endif %}
 
@@ -45,32 +47,34 @@
                     <form action="{% url 'remove_watchlist' %}" method="post" style="display: inline;">
                         {% csrf_token %}
                         <input type="hidden" name="listing_id" value="{{ listing.pk }}">
-                        <button type="submit" class="btn-custom">Remove from Watchlist</button>
+                        <button class="btn-custom btn-danger" type="submit">Remove from Watchlist</button>
                     </form>
                 {% else %}
                     <form action="{% url 'add_watchlist' %}" method="post" style="display: inline;">
                         {% csrf_token %}
                         <input type="hidden" name="listing_id" value="{{ listing.pk }}">
-                        <button type="submit" class="btn-custom">Add to Watchlist</button>
+                        <button class="btn-custom" type="submit">Add to Watchlist</button>
                     </form>
                 {% endif %}
                 {% endif %}
+
+
             </div>
         </div>
     </div>
 
-    <hr>
-    <section>
+    <div class="form-section">
         <h2>Leave a Comment</h2>
         <div>
             {% for comment in comments %}
-            <p>{{ comment.content }} | {{ comment.author }} @ {{ comment.created_at }}</p>
+            <div class="comment">
+                <p>{{ comment.content }}</p>
+                <p class="author">{{ comment.author }} @ {{ comment.created_at }}</p>
                 {% if comment.author == user %}
-                <a href="{% url 'delete_comment' comment.pk %}">Delete</a>
-                <a href="">Edit</a>
-
-
+                <a class="btn-custom btn-danger" href="{% url 'delete_comment' comment.pk %}">Delete</a>
+                <a class="btn-custom" href="">Edit</a>
                 {% endif %}
+            </div>
             {% empty %}
             <p>No comments yet.</p>
             {% endfor %}
@@ -78,13 +82,11 @@
         <form action="{% url 'leave_comment' listing.pk %}" method="post">
             {% csrf_token %}
             {{ comment_form.as_p}}
-            <button type="submit">Send</button>
+            <button class="btn-custom" type="submit">Send</button>
         </form>
-    </section>
+    </div>
 
-    <hr>
-
-    <section>
+    <div class="form-section">
         <h2>Bid for This listing</h2>
         <p>There are {{existing_bids }} bid(s) so far. the highest Bid is {{ highest_bid }} </p>
         <form action="{% url 'bid' listing.pk %}" method="post">
@@ -96,9 +98,8 @@
                 <p>{{ message }}</p>
             {% endfor %}
             {% endif %}
-            <button type="submit">Place bid</button>
+            <button class="btn-custom" type="submit">Place bid</button>
         </form>
-
-    </section>
+    </div>
 
 {% endblock %}

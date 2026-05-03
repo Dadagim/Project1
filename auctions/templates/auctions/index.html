@@ -4,11 +4,12 @@
     <h2>Active Listings</h2>
 
 
-    <div class="container">
+    <div class="container" style="display: flex; margin: 30px; gap: 10px; padding-right: 30px; flex-wrap: wrap;">
         {% for listing in active_listings %}
-            <a href="{% url 'details' listing.pk %}" class="listing-card">
-                <img width="300" src="{{ listing.image.url }}" alt="">
-                <div class="info">
+            <a class="listing-card" href="{% url 'details' listing.pk %}" style="color: black; text-decoration: none; display: flex;
+             align-items: center; justify-content: center; flex-direction: column; border-radius: 10px;">
+                <img src="{{ listing.image.url }}" width="300" height="200" style="border-radius: 10px; " alt="">
+                <div class="info  background: lavender;">
                     <h2>{{ listing.title }}</h2>
                     <p>{{ listing.description }}</p>
                     <h3>Price: ${{ listing.starting_bid }}</h3>
